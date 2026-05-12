@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thống kê dữ liệu — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Thống kê & phân tích dữ liệu</h1>
+      <p>
+        Bảng điều khiển demo: theo dõi xu hướng, so sánh nhóm và tỷ trọng —
+        dữ liệu mẫu, có thể thay bằng API của bạn.
+      </p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#">Bắt đầu phân tích</a>
+        <a class="btn btn-secondary" href="#">Xem báo cáo mẫu</a>
+      </div>
+    </header>
+
+    <section class="kpis" aria-label="Chỉ số tổng quan">
+      <div class="kpi">
+        <span>Lượt truy cập</span>
+        <strong id="kpi-visits">124.5K</strong>
+        <small>+12.4% so với tháng trước</small>
+      </div>
+      <div class="kpi">
+        <span>Chuyển đổi</span>
+        <strong id="kpi-cr">3.8%</strong>
+        <small>+0.6 điểm phần trăm</small>
+      </div>
+      <div class="kpi">
+        <span>Doanh thu</span>
+        <strong id="kpi-rev">2.1 tỷ</strong>
+        <small>VND (ước tính)</small>
+      </div>
+      <div class="kpi">
+        <span>Thời gian phiên</span>
+        <strong id="kpi-session">4m 12s</strong>
+        <small>Trung bình</small>
+      </div>
+    </section>
+
+    <section class="charts" aria-label="Biểu đồ">
+      <article class="chart-card wide double">
+        <h2>Xu hướng theo tháng</h2>
+        <p class="sub">Lượt xem so với đơn hàng (dữ liệu mẫu)</p>
+        <div class="chart-wrap tall">
+          <canvas id="chartLine"></canvas>
+        </div>
+      </article>
+      <article class="chart-card small half">
+        <h2>Tỷ trọng kênh</h2>
+        <p class="sub">Phân bổ nguồn traffic</p>
+        <div class="chart-wrap">
+          <canvas id="chartDoughnut"></canvas>
+        </div>
+      </article>
+      <article class="chart-card half">
+        <h2>So sánh theo khu vực</h2>
+        <p class="sub">Doanh số theo vùng (đơn vị: triệu)</p>
+        <div class="chart-wrap">
+          <canvas id="chartBar"></canvas>
+        </div>
+      </article>
+      <article class="chart-card half">
+        <h2>Mức độ hài lòng</h2>
+        <p class="sub">Điểm trung bình theo tuần (thang 10)</p>
+        <div class="chart-wrap">
+          <canvas id="chartRadar"></canvas>
+        </div>
+      </article>
+    </section>
+  </div>
+
+  <footer>
+    Landing demo — Chart.js · Thay số liệu trong <code>app.js</code> hoặc nối API.
+  </footer>
+</body>
+</html>

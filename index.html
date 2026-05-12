@@ -6,82 +6,155 @@
   <title>Thống kê dữ liệu — Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>Thống kê & phân tích dữ liệu</h1>
-      <p>
-        Bảng điều khiển demo: theo dõi xu hướng, so sánh nhóm và tỷ trọng —
-        dữ liệu mẫu, có thể thay bằng API của bạn.
-      </p>
-      <div class="cta">
-        <a class="btn btn-primary" href="#">Bắt đầu phân tích</a>
-        <a class="btn btn-secondary" href="#">Xem báo cáo mẫu</a>
-      </div>
-    </header>
-
-    <section class="kpis" aria-label="Chỉ số tổng quan">
-      <div class="kpi">
-        <span>Lượt truy cập</span>
-        <strong id="kpi-visits">124.5K</strong>
-        <small>+12.4% so với tháng trước</small>
-      </div>
-      <div class="kpi">
-        <span>Chuyển đổi</span>
-        <strong id="kpi-cr">3.8%</strong>
-        <small>+0.6 điểm phần trăm</small>
-      </div>
-      <div class="kpi">
-        <span>Doanh thu</span>
-        <strong id="kpi-rev">2.1 tỷ</strong>
-        <small>VND (ước tính)</small>
-      </div>
-      <div class="kpi">
-        <span>Thời gian phiên</span>
-        <strong id="kpi-session">4m 12s</strong>
-        <small>Trung bình</small>
-      </div>
-    </section>
-
-    <section class="charts" aria-label="Biểu đồ">
-      <article class="chart-card wide double">
-        <h2>Xu hướng theo tháng</h2>
-        <p class="sub">Lượt xem so với đơn hàng (dữ liệu mẫu)</p>
-        <div class="chart-wrap tall">
-          <canvas id="chartLine"></canvas>
-        </div>
-      </article>
-      <article class="chart-card small half">
-        <h2>Tỷ trọng kênh</h2>
-        <p class="sub">Phân bổ nguồn traffic</p>
-        <div class="chart-wrap">
-          <canvas id="chartDoughnut"></canvas>
-        </div>
-      </article>
-      <article class="chart-card half">
-        <h2>So sánh theo khu vực</h2>
-        <p class="sub">Doanh số theo vùng (đơn vị: triệu)</p>
-        <div class="chart-wrap">
-          <canvas id="chartBar"></canvas>
-        </div>
-      </article>
-      <article class="chart-card half">
-        <h2>Mức độ hài lòng</h2>
-        <p class="sub">Điểm trung bình theo tuần (thang 10)</p>
-        <div class="chart-wrap">
-          <canvas id="chartRadar"></canvas>
-        </div>
-      </article>
-    </section>
+  <div class="page-bg" aria-hidden="true">
+    <div class="orb orb-a"></div>
+    <div class="orb orb-b"></div>
+    <div class="orb orb-c"></div>
+    <div class="grid-overlay"></div>
   </div>
 
-  <footer>
-    Landing demo — Chart.js · Thay số liệu trong <code>app.js</code> hoặc nối API.
-  </footer>
+  <div class="wrap">
+    <nav class="top-nav">
+      <a class="brand" href="#">Data<span>Stat</span></a>
+      <div class="nav-right">
+        <span class="live-dot">Dữ liệu mẫu</span>
+      </div>
+    </nav>
+
+    <div class="container">
+      <header class="hero">
+        <p class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          Phân tích thời gian thực
+        </p>
+        <h1>
+          <span class="hero-title-line">Thống kê &amp;</span>
+          <span class="hero-title-accent">phân tích dữ liệu</span>
+        </h1>
+        <p class="hero-desc">
+          Bảng điều khiển demo — theo dõi xu hướng, so sánh nhóm và tỷ trọng.
+          Thay số liệu trong <code>app.js</code> hoặc nối API của bạn.
+        </p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#">Bắt đầu phân tích</a>
+          <a class="btn btn-secondary" href="#">Xem báo cáo mẫu</a>
+        </div>
+      </header>
+
+      <section class="section-head">
+        <h2 class="section-title">Tổng quan</h2>
+        <p class="section-sub">Chỉ số chính trong kỳ báo cáo</p>
+      </section>
+
+      <section class="kpis" aria-label="Chỉ số tổng quan">
+        <article class="kpi">
+          <div class="kpi-icon kpi-icon--cyan" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M3 3v18h18"/><path d="M7 16l4-4 4 4 6-7"/></svg>
+          </div>
+          <div class="kpi-body">
+            <span>Lượt truy cập</span>
+            <strong id="kpi-visits">124.5K</strong>
+            <small class="trend-up">+12.4% so với tháng trước</small>
+          </div>
+        </article>
+        <article class="kpi">
+          <div class="kpi-icon kpi-icon--violet" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          </div>
+          <div class="kpi-body">
+            <span>Chuyển đổi</span>
+            <strong id="kpi-cr">3.8%</strong>
+            <small class="trend-up">+0.6 điểm phần trăm</small>
+          </div>
+        </article>
+        <article class="kpi">
+          <div class="kpi-icon kpi-icon--emerald" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+          </div>
+          <div class="kpi-body">
+            <span>Doanh thu</span>
+            <strong id="kpi-rev">2.1 tỷ</strong>
+            <small class="trend-muted">VND (ước tính)</small>
+          </div>
+        </article>
+        <article class="kpi">
+          <div class="kpi-icon kpi-icon--amber" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="9"/></svg>
+          </div>
+          <div class="kpi-body">
+            <span>Thời gian phiên</span>
+            <strong id="kpi-session">4m 12s</strong>
+            <small class="trend-muted">Trung bình</small>
+          </div>
+        </article>
+      </section>
+
+      <section class="section-head section-head--charts">
+        <h2 class="section-title">Biểu đồ</h2>
+        <p class="section-sub">Trực quan hóa xu hướng và phân bổ</p>
+      </section>
+
+      <section class="charts" aria-label="Biểu đồ">
+        <article class="chart-card wide double">
+          <div class="chart-card__top">
+            <div>
+              <h3>Xu hướng theo tháng</h3>
+              <p class="sub">Lượt xem so với đơn hàng</p>
+            </div>
+            <span class="pill">12 tháng</span>
+          </div>
+          <div class="chart-wrap tall">
+            <canvas id="chartLine"></canvas>
+          </div>
+        </article>
+        <article class="chart-card small half">
+          <div class="chart-card__top">
+            <div>
+              <h3>Tỷ trọng kênh</h3>
+              <p class="sub">Nguồn traffic</p>
+            </div>
+            <span class="pill pill--soft">%</span>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="chartDoughnut"></canvas>
+          </div>
+        </article>
+        <article class="chart-card half">
+          <div class="chart-card__top">
+            <div>
+              <h3>So sánh khu vực</h3>
+              <p class="sub">Doanh số (triệu)</p>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="chartBar"></canvas>
+          </div>
+        </article>
+        <article class="chart-card half">
+          <div class="chart-card__top">
+            <div>
+              <h3>Mức độ hài lòng</h3>
+              <p class="sub">Điểm TB / tuần (thang 10)</p>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="chartRadar"></canvas>
+          </div>
+        </article>
+      </section>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p>Demo landing — Chart.js · Chỉnh dữ liệu trong <code>app.js</code>.</p>
+      </div>
+    </footer>
+  </div>
 </body>
 </html>
